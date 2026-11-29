@@ -194,10 +194,18 @@ compared to the actual class labels.
 **Accuracy: 71%**
 
 **Interpretation:**
-We can see that setting the tuning to focus on the precision score resulting in
-relatively high precision score for class 1. It means that whenever the model
-predicted class 1, it predicted correctly 90% of the time. However, for class
-0, the model predicted correctly 58% of the time.
+
+The hyperparameter tuning process was configured to prioritize precision, resulting in a relatively high precision score for Class 1 (0.90). This means that whenever the model predicts an instance as Class 1, it is correct 90% of the time.
+
+However, the model performs considerably worse when predicting Class 0, achieving a precision of only 0.26 and a recall of 0.54. This indicates that the model struggles to distinguish Class 0 instances reliably.
+
+Several observations can be drawn from these results:
+
+1. **Trade-off between precision and recall:** There is an inherent trade-off between precision and recall. Therefore, hyperparameter tuning should be carefully configured according to the objectives of the classification task. In this case, if the primary objective is to reduce the risk of issuing loans to borrowers who are likely to default, the model should focus on correctly identifying bad borrowers. This requires particular attention to the false positive rate, assuming that Class 0 represents bad loans and Class 1 represents good loans. At the same time, we should consider the consequences of incorrectly rejecting creditworthy borrowers.
+
+2. **Importance of the F1-score:** The F1-score, which represents the harmonic mean of precision and recall, is another important evaluation metric. It provides a balance between these two measures and penalizes models that perform well in one metric but poorly in the other. Nevertheless, the F1-score should not be considered independently of the business objectives, as different classification errors can have different financial consequences.
+
+Overall, although the model achieves relatively strong precision for Class 1, its performance on Class 0 remains limited. Further experimentation with different scoring metrics, class weights, and decision thresholds could potentially improve its ability to distinguish between the two classes.
 
 ## 📊 Model Comparison and Evaluation
 
