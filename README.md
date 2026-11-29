@@ -167,17 +167,31 @@ loss = "hinge", class_weight = "balanced", random_state = 42, penalty = "l2",
 tolerance = 0.0001, C = 1, and maximum_iteration = 1000.
 The confusion matrix and classification report are as followed:
 
-[[ 591  505]
- [1670 4730]]
+### Confusion Matrix
 
-              precision    recall  f1-score   support
+The confusion matrix below illustrates the model's predictions
+compared to the actual class labels.
 
-           0       0.26      0.54      0.35      1096
-           1       0.90      0.74      0.81      6400
+| Actual \ Predicted | Class 0 | Class 1 |
+|:---:|---:|---:|
+| **Class 0** | 591 | 505 |
+| **Class 1** | 1,670 | 4,730 |
 
-    accuracy                           0.71      7496
-   macro avg       0.58      0.64      0.58      7496
-weighted avg       0.81      0.71      0.75      7496
+- **True Negatives (TN):** 591
+- **False Positives (FP):** 505
+- **False Negatives (FN):** 1,670
+- **True Positives (TP):** 4,730
+
+### Classification Report
+
+| Class | Precision | Recall | F1-Score | Support |
+|:-----:|:---------:|:------:|:--------:|--------:|
+| 0 | 0.26 | 0.54 | 0.35 | 1,096 |
+| 1 | 0.90 | 0.74 | 0.81 | 6,400 |
+| **Macro Average** | **0.58** | **0.64** | **0.58** | **7,496** |
+| **Weighted Average** | **0.81** | **0.71** | **0.75** | **7,496** |
+
+**Accuracy: 71%**
 
 **Interpretation:**
 We can see that setting the tuning to focus on the precision score resulting in
