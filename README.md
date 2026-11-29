@@ -107,6 +107,7 @@ Two classification algorithms were initially explored:
 
 - Logistic Regression
 - Random Forest Classifier
+- Support Vector Machine (SVM)
 
 Both algorithms were evaluated using multiple classification metrics, with particular attention given to precision and recall due to the imbalanced distribution of the target classes.
 
@@ -152,6 +153,38 @@ After hyperparameter tuning, the best estimator produced almost identical result
 
 This suggests that the initial hyperparameter search did not result in a meaningful performance improvement.
 
+### 3. Support Vector Machine (SVM)
+
+In terms of SVM, Support Vector Classifier (SVC) is used. Furthermore, the
+linear (LinearSVC) and non-linear (SVC) are used. Since, using the
+hyperparameter tuning on SVC resulting in way too biased result, only result
+from the LinearSVC model are presented.
+
+Using gridCV for hyperparameter tuning for LinearSVC, these following
+parameters are obtained to be the "best" according to the best precision score:
+
+loss = "hinge", class_weight = "balanced", random_state = 42, penalty = "l2",
+tolerance = 0.0001, C = 1, and maximum_iteration = 1000.
+The confusion matrix and classification report are as followed:
+
+[[ 591  505]
+ [1670 4730]]
+
+              precision    recall  f1-score   support
+
+           0       0.26      0.54      0.35      1096
+           1       0.90      0.74      0.81      6400
+
+    accuracy                           0.71      7496
+   macro avg       0.58      0.64      0.58      7496
+weighted avg       0.81      0.71      0.75      7496
+
+**Interpretation:**
+We can see that setting the tuning to focus on the precision score resulting in
+relatively high precision score for class 1. It means that whenever the model
+predicted class 1, it predicted correctly 90% of the time. However, for class
+0, the model predicted correctly 58% of the time.
+
 ## 📊 Model Comparison and Evaluation
 
 Based on the initial experiments, the following observations can be made:
@@ -160,6 +193,15 @@ Based on the initial experiments, the following observations can be made:
 - Random Forest achieved considerably higher recall for Fully Paid loans (94%), but struggled to identify Charged Off loans (34.3%).
 - Both models demonstrated relatively low precision for the Charged Off class.
 - Hyperparameter tuning did not produce significant improvements over the baseline models.
+- It is a trade-off between recall and precision score. We need to really
+careful for using the hyperparameter tuning and have to be clear what we
+prioritizing. In this case, If we want to reduce the risk of getting a bad
+loans, then we need to carefully tune the model so that it minimizes the False
+Positives instances, while maintaining a decent precision and accuracy score.
+- F1-score or the harmonic mean is one of the crucial parameter in
+classification algorithm while it preserves the contribution from both recall
+and precision. One cannot be too low while the other is too high. Both need to
+be decent.
 
 Although Random Forest achieved a higher accuracy score (approximately 84%) compared to Logistic Regression (approximately 64%), accuracy alone is insufficient to determine which model performs better.
 
